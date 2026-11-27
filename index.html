@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Revenue Bridge — Interactive Dashboard</title>
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --ink:#e6edf3; --muted:#8b949e; --accent:#4f9cf9; --warn:#d29922; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; }
+  header { padding:28px 32px 8px; }
+  h1 { margin:0 0 4px; font-size:22px; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); font-size:13px; }
+  main { padding:16px 32px 48px; display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
+  .card { background:var(--panel); border:1px solid #21262d; border-radius:10px; padding:18px; }
+  .card h2 { margin:0 0 14px; font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .headline { font-size:40px; font-weight:650; letter-spacing:-0.02em; }
+  .delta { font-size:14px; margin-top:2px; }
+  .up { color:#3fb950; } .down { color:#f85149; }
+  .bar-row { display:grid; grid-template-columns:120px 1fr 54px; gap:10px; align-items:center; margin:9px 0; font-size:13px; }
+  .track { background:#21262d; height:9px; border-radius:5px; overflow:hidden; }
+  .fill { height:100%; border-radius:5px; background:var(--accent); transition:width .35s ease; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid #21262d; }
+  th { color:var(--muted); font-weight:500; }
+  .flag { display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px; }
+  .reconciled { background:rgba(63,185,80,.15); color:#3fb950; }
+  .estimated { background:rgba(210,153,34,.15); color:var(--warn); }
+  .stale { background:rgba(248,81,73,.15); color:#f85149; }
+  .note { color:var(--muted); font-size:12px; margin-top:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Revenue Bridge</h1>
+  <div class="sub">Plan vs actual, twelve months to September · every figure traceable to a source row</div>
+</header>
+<main>
+  <section class="card">
+    <h2>Headline</h2>
+    <div class="headline">$9.21M</div>
+    <div class="delta up">▲ 2.3% vs plan of $9.00M</div>
+    <p class="note">Tolerance ±2.0%. Two items explain 84% of the overrun; only one is structural.</p>
+  </section>
+
+  <section class="card">
+    <h2>Variance bridge</h2>
+    <div class="bar-row"><span>Software timing</span><div class="track"><div class="fill" style="width:88%"></div></div><span>+$118M</span></div>
+    <div class="bar-row"><span>Facilities</span><div class="track"><div class="fill" style="width:55%;background:#f85149"></div></div><span>+$74M</span></div>
+    <div class="bar-row"><span>Headcount</span><div class="track"><div class="fill" style="width:9%;background:#3fb950"></div></div><span>−$11M</span></div>
+    <div class="bar-row"><span>Other (40+)</span><div class="track"><div class="fill" style="width:8%"></div></div><span>+$10M</span></div>
+    <p class="note">Strip the two timing items and the plan is 0.4% out. Facilities is the only structural line.</p>
+  </section>
+
+  <section class="card">
+    <h2>Source detail</h2>
+    <table>
+      <thead><tr><th>Line</th><th>Owner</th><th>Confidence</th></tr></thead>
+      <tbody>
+        <tr><td>Capitalised software</td><td>R. Okafor</td><td><span class="flag reconciled">reconciled</span></td></tr>
+        <tr><td>Facilities consolidation</td><td>M. Iversen</td><td><span class="flag reconciled">reconciled</span></td></tr>
+        <tr><td>Headcount timing</td><td>R. Okafor</td><td><span class="flag estimated">estimated</span></td></tr>
+        <tr><td>Marketing programme</td><td>D. Silva</td><td><span class="flag stale">stale 41d</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Confidence flags mark whether the source row was reconciled, estimated, or has not refreshed.</p>
+  </section>
+</main>
+</body>
+</html>
